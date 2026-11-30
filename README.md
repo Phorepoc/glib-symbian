@@ -28,7 +28,7 @@ Open: pipe()/spawn (kernel RPipe device), GIO, SIS packaging (`package.conf` is 
 ## Build
 One command, from the pins to the booted proof (host Git Bash, Docker up; `REPO` = the Symbian-ReverseEngineered checkout):
 
-    REPO=C:/Users/memph/Git/Symbian-ReverseEngineered bash recipes/build.sh        # steps: fetch tools native config objects archives images boot
+    REPO=<build tree checkout> bash recipes/build.sh        # steps: fetch tools native config objects archives images boot
 
 Each step is a script in `recipes/` (headers explain them); `VOL=<docker volume>` and `CLEAN=1` give a fresh, private tree. Notes: in this checkout
 the ROM build needs `ROM_EXCLUDE=pheget,phestore,gsaccessoryplugin` and the boot `MEM=512` (`iterate.sh` does both). `pipe()` needs the pipe LDD in
