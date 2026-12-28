@@ -5,7 +5,7 @@ This package contains GLib libraries built for Phorepoc OS, from unmodified upst
   - libffi 3.4.6: MIT (LICENSES/libffi-LICENSE.txt)
 All licence texts are installed with this package in \resource\glib-symbian\licences\ (NOTICE says which file covers what). Phorepoc's own files (recipes, platform code,
 overlays) are BSD-2-Clause. Each library is a separate DLL: you can replace it with your own build (modified or not) of the same library; the DLLs are linked from
-archives the build leaves (see recipes/build.sh).
+archives the build leaves (see recipes/prebuild.sh).
 
 Corresponding source, available to anyone who has this package, for at least three years after the release you installed it from:
 

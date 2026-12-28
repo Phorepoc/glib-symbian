@@ -1,7 +1,7 @@
 // Copyright The Phorepoc Authors
 // SPDX-License-Identifier: BSD-2-Clause
 //
-// phegio.mmp -- OURS: GIO of GLib 2.56.4 (LGPL 2.1+) as its own replaceable DLL, app-private under a new name. Code = prebuilt archive libphegio.a
+// phegio.mmp -- GIO of GLib 2.56.4 (LGPL 2.1+) as its own replaceable DLL, app-private under a new name. Code = prebuilt archive libphegio.a
 // (recipes/build_gio_x32.sh + package_x32.sh) with zlib linked in statically; exports = phegio.def (gen_defs.py).
 TARGET			phegio.dll
 TARGETTYPE		dll
@@ -15,5 +15,8 @@ OS_LAYER_LIBC_SYSTEMINCLUDE
 SOURCEPATH		.
 SOURCE			phegio_dll.c
 SOURCE			phegio_notify.cpp
+SOURCEPATH		../phenew
+SOURCE			phe_new.cpp
+SOURCEPATH		.
 LIBRARY			euser.lib efsrv.lib libc.lib libm.lib libpthread.lib libdl.lib libz.lib pheglib.lib phegobject.lib phegmodule.lib phegthread.lib
 SMPSAFE

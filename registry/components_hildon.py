@@ -1,7 +1,7 @@
 # Copyright The Phorepoc Authors
 # SPDX-License-Identifier: BSD-2-Clause
 
-"""components_hildon -- the Hildon groundwork's components (merged into core's registry when this repository is a layer, like
+"""components_hildon -- glib-symbian's components (merged into core's registry when this repository is a layer, like
 codecpack: PHOREPOC_ADAPTATIONS=<board adaptations>:<path to hildon-ui>). Paths are relative to the merged OS tree;
 ".hildon/..." must resolve to $PHOREPOC_BUILD/hildon/ (the pdk's paths.resolve needs that prefix added, like ".codecpack/").
 recipes/ builds the archives; nothing here is in an OS image -- Hildon is a Catalogue download.
@@ -13,7 +13,8 @@ import os
 
 from paths import OS_ROOT  # noqa: E402,F401
 
-_COMMON = dict(cdriver=True, allow_wsd=True, static_ctors=True, rtti=False, defs=["__SOFTFP="])
+# own_entry, own_new: the start-up file that is wholly Phorepoc's and no operator new of the system's, see NOTICE
+_COMMON = dict(own_entry=True, own_new=True, cdriver=True, allow_wsd=True, static_ctors=True, rtti=False, defs=["__SOFTFP="])
 _RT = [f"thirdparty/x86/cxxrt/{a}.a" for a in ("libphcompat", "libgcc")]
 
 
@@ -41,3 +42,8 @@ COMPONENTS = {
 # installed, not in a ROM: loaded from RAM, where the loader validates each image
 for _c in COMPONENTS.values():
     _c.setdefault("sis", True)
+
+# the 64-bit images link cxxrt's x64 archives; ".hildon/..." is the build tree's own architecture
+for _c in COMPONENTS.values():
+    if "x32_archives" in _c:
+        _c["x64_archives"] = [a.replace("thirdparty/x86/", "thirdparty/x64/") for a in _c["x32_archives"]]

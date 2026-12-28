@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Copyright The Phorepoc Authors
 # SPDX-License-Identifier: BSD-2-Clause
-# package_x32.sh -- IN phorepoc-x86 (/wk, repo:/repo:ro, this repo:/h, glib-symbian:/glib, gtk-symbian:/gtk, dbus-symbian:/dbus, output dir :/o): archive the GLib objects + libffi + GIO into /o/{libpheglib,libphegobject,libphegmodule,libphegthread,libpheffi,libphegio}.a
+# package_x32.sh -- in the build container: archive the GLib objects + libffi + GIO into /o/{libpheglib,libphegobject,libphegmodule,libphegthread,libpheffi,libphegio}.a
 set -u
 CC=/wk/lsc/bin/pp-gcc; X=/wk/x32; S=/wk/glib-2.56.4; O=/o; mkdir -p $O /wk/out/t
 INC="-I$X -I$X/glib -I$S -I$S/glib -I$S/gobject -I$S/gmodule -I/wk/ffi-x32 -I/h/overlay -include /h/overlay/phe_glib_compat.h"
@@ -13,7 +13,7 @@ mk libpheglib.a /wk/out/phe_posix_stubs.o $X/glib/.libs/*.o $X/glib/deprecated/.
 mk libphegobject.a $X/gobject/.libs/*.o
 mk libphegmodule.a $X/gmodule/.libs/*.o
 mk libphegthread.a $X/gthread/.libs/*.o
-mk libpheffi.a $(ls /wk/out/ffi/*.o | grep -v win64)
+mk libpheffi.a /wk/out/ffi/*.o
 [ -d $X/gio/.libs ] && mk libphegio.a /wk/out/phe_gio_stubs.o /wk/out/phe_posix_stubs.o $X/gio/.libs/*.o $X/gio/xdgmime/.libs/*.o $X/gio/gvdb/.libs/*.o
 true
 # the GModule backend test and the symbol tables (gen_symtab.py: resource/gmodule/<dll>.sym of every DLL of this repository + the test plug-in)

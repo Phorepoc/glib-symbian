@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: BSD-2-Clause
 #
 # sis.sh -- the pdk's package.yml runs it after the components: GLib as $PHOREPOC_BUILD/sis/glib-symbian-<arch>.sis (the DLLs, their resources, the licence texts and the
-# source offer in \resource\glib-symbian\licences). The package needs: nothing of ours (installed first, by UID and version).
+# source offer in \resource\glib-symbian\licences). The package needs: nothing else (installed first, by UID and version).
 # Installs through the Catalogue; no image carries it. Resources are found by the programs on whatever drive it was installed to (glib-symbian overlay/phe_respath.h).
 set -eu
 ARCH=${PHOREPOC_ARCH:-x32}

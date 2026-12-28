@@ -1,6 +1,6 @@
 /* Copyright The Phorepoc Authors */
 /* SPDX-License-Identifier: LGPL-2.1-or-later */
-/* phe_gmodule_symbian.c -- the GModule backend for this system, replacing gmodule-dl.c (patch_glib.sh copies it over gmodule/gmodule-dl.c). LGPL-2.1+ with GLib. OURS (Phorepoc).
+/* phe_gmodule_symbian.c -- the GModule backend for this system, replacing gmodule-dl.c (patch_glib.sh copies it over gmodule/gmodule-dl.c). LGPL-2.1+ with GLib. Copyright The Phorepoc Authors.
  *
  * A module is a DLL loaded with RLibrary::Load (phegmodule_rlib.cpp: Open C has no dlopen for E32 DLLs). The DLLs of this system export by ORDINAL only (frozen .def files,
  * "name @ N NONAME"), so a symbol NAME is resolved through a table the DLL ships beside it: the symbol table file  <drive>:/resource/gmodule/<dll name>.sym , one "name ordinal" per line,

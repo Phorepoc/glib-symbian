@@ -15,7 +15,7 @@ static inline char *phe_strerror (int e) { char *s = (strerror) (e); return s ? 
 #define CLOCK_MONOTONIC CLOCK_REALTIME   /* Open C has one clock; GCond timeouts and g_get_monotonic_time agree on it */
 #endif
 #include <sys/time.h>
-/* Open C: clock_gettime() is there but fails at run time (seen 2026-11-06); gettimeofday() works */
+/* Open C: clock_gettime() is there but fails at run time; gettimeofday() works */
 static inline int phe_clock_gettime (int c, struct timespec *ts) { struct timeval tv; (void) c; if (gettimeofday (&tv, 0)) return -1;
   ts->tv_sec = tv.tv_sec; ts->tv_nsec = tv.tv_usec * 1000; return 0; }
 #define clock_gettime(c, ts) phe_clock_gettime ((c), (ts))
@@ -45,4 +45,10 @@ static inline int pthread_rwlock_unlock (pthread_rwlock_t *l) { pthread_mutex_lo
 #endif
 struct in6_addr;
 extern const struct in6_addr in6addr_any, in6addr_loopback;
+#ifdef GIO_COMPILATION
+/* phe_gio_stubs.c has them; without a declaration they return int, which cuts a pointer in two on LP64 */
+extern char *ngettext (const char *msgid, const char *plural, unsigned long n);
+extern const char *get_mtab_monitor_file (void);
+#endif
+
 #endif

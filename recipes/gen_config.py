@@ -2,7 +2,7 @@
 # Copyright The Phorepoc Authors
 # SPDX-License-Identifier: BSD-2-Clause
 # gen_config.py <native-config.h> <native-glibconfig.h> <libc_syms.txt> <stdapis-dir> <out-dir>
-# Native (x86_64 glibc) GLib config -> x32 / Open C config.h + glibconfig.h. Run in the phorepoc-x86 image.
+# Native (x86_64 glibc) GLib config -> x32 / Open C config.h + glibconfig.h. Runs in the build container.
 import os, re, sys
 cfg, gcfg, symf, apis, out = sys.argv[1:6]
 syms = set(open(symf).read().split())
@@ -15,7 +15,8 @@ DROP = {"STRERROR_R_CHAR_P","HAVE_UNIX98_PRINTF","HAVE_OPEN_O_DIRECTORY","HAVE_L
         "HAVE_SIOCGIFADDR","USE_STATFS","ENABLE_NLS","HAVE_GETTEXT","HAVE_DCGETTEXT","HAVE_BIND_TEXTDOMAIN_CODESET",
         "HAVE_PTHREAD_SETNAME_NP_WITH_TID","HAVE_PTHREAD_GETNAME_NP","HAVE_CODESET","HAVE_MMAP","HAVE_MEMALIGN","HAVE_VALLOC",
         "HAVE_POSIX_MEMALIGN","HAVE_GETC_UNLOCKED"}
-SIZES = {"SIZEOF_LONG":"4","SIZEOF_SIZE_T":"4","SIZEOF_SSIZE_T":"4","SIZEOF_VOID_P":"4"}
+LP64 = os.environ.get("ARCH") in ("x64", "arm64")   # the native types are LP64 as well: sizes and glibconfig.h's types stay
+SIZES = {} if LP64 else {"SIZEOF_LONG":"4","SIZEOF_SIZE_T":"4","SIZEOF_SSIZE_T":"4","SIZEOF_VOID_P":"4"}
 def header_ok(n):
     base = n[5:-2].lower()
     for pre in ("sys","netinet","arpa","net"):
@@ -55,8 +56,8 @@ rep = [("typedef signed long gint64;","typedef signed long long gint64;"),("type
  ("typedef signed long gintptr;","typedef signed int gintptr;"),("typedef unsigned long guintptr;","typedef unsigned int guintptr;"),
  ('G_GINTPTR_MODIFIER      "l"','G_GINTPTR_MODIFIER      ""'),('G_GINTPTR_FORMAT        "li"','G_GINTPTR_FORMAT        "i"'),
  ('G_GUINTPTR_FORMAT       "lu"','G_GUINTPTR_FORMAT       "u"'),("#define GLIB_HAVE_ALLOCA_H\n",""),
- ("#define GLIB_USING_SYSTEM_PRINTF\n","")]
-for a, b in rep:
+ ("#define GLIB_USING_SYSTEM_PRINTF\n","")]   # these two for every architecture
+for a, b in rep[-2:] if LP64 else rep:
     if a not in g: print("glibconfig: pattern not found:", repr(a))
     g = g.replace(a, b)
 open(os.path.join(out, "glibconfig.h"), "w", newline="\n").write(g)

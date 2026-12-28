@@ -7,13 +7,14 @@
 # The stack's recipes use fixed paths: /h = the repository whose recipe runs, /glib /gtk /dbus = the sibling repositories, /wk = the
 # shared work tree, /o = the archives. Here they are links: /wk -> $PHOREPOC_BUILD/hildon-stack/wk, /o -> $PHOREPOC_BUILD/hildon (what
 # ".hildon/..." in the registries resolves to), /h -> a view of the repository with a writable dl/ (the repositories themselves are
-# read-only mounts). Everything else comes from the build tree: Open C's headers ($PHOREPOC_BUILD/epoc32/include/stdapis), the x32
-# libc/libm/libpthread/libdl images of the core layer ($PHOREPOC_BUILD/mmp-x32), cxxrt's libstdc++ tree, the pdk's pp-gcc wrappers.
+# read-only mounts). Everything else comes from the build tree: Open C's headers ($PHOREPOC_BUILD/epoc32/include/stdapis), the
+# libc/libm/libpthread/libdl images of the core layer ($PHOREPOC_BUILD/mmp-$ARCH), cxxrt's libstdc++ tree, the pdk's pp-gcc wrappers.
 : "${PHOREPOC_BUILD:?}" "${PHOREPOC_PDK:?}"
+# A build tree is for one architecture; the work folders keep their names (x32/, gtk-x32/ ...) on x64.
 export ARCH=${PHOREPOC_ARCH:-x32} JOBS=${JOBS:-$(nproc)}
-[ "$ARCH" = x32 ] || { echo "the Hildon stack is built for x32 only (ARCH=$ARCH)"; exit 1; }
+case $ARCH in x32|x64) ;; *) echo "the Hildon stack is built for x32 and x64 only (ARCH=$ARCH)"; exit 1 ;; esac
 STACK=$PHOREPOC_BUILD/hildon-stack
-export STDAPIS=$PHOREPOC_BUILD/epoc32/include/stdapis MMP_X32=$PHOREPOC_BUILD/mmp-x32
+export STDAPIS=$PHOREPOC_BUILD/epoc32/include/stdapis MMP_DIR=$PHOREPOC_BUILD/mmp-$ARCH
 
 # adaptation_dir NAME -- the checkout of a repository of the build (PHOREPOC_ADAPTATIONS; the names from PHOREPOC_ADAPTATION_NAMES
 # when phe started the container, else the checkout's folder name)
@@ -73,10 +74,10 @@ stack_glib() {
   stack_links
   local cx; cx=$(adaptation_dir cxxrt)
   stack_step cxxrt build "bash '$cx/build.sh'"
-  # the libstdc++ header tree (HarfBuzz) and source (libsupc++) of cxxrt's x32 build, where the recipes look for them
+  # the libstdc++ header tree (HarfBuzz) and source (libsupc++) of cxxrt's build, where the recipes look for them
   . "$cx/gcc.lock"
-  ln -sfn "$PHOREPOC_BUILD/cxxrt-work/lsc-x32/build" /wk/lsc/build
-  ln -sfn "$PHOREPOC_BUILD/cxxrt-work/lsc-x32/gcc-$GCC_VERSION" "/wk/lsc/gcc-$GCC_VERSION"
+  ln -sfn "$PHOREPOC_BUILD/cxxrt-work/lsc-$ARCH/build" /wk/lsc/build
+  ln -sfn "$PHOREPOC_BUILD/cxxrt-work/lsc-$ARCH/gcc-$GCC_VERSION" "/wk/lsc/gcc-$GCC_VERSION"
   stack_use glib-symbian
   stack_step glib fetch "bash /h/recipes/fetch.sh"
   stack_step glib tools "W=/wk/lsc bash '$PHOREPOC_PDK/tools/toolchain/mk_pure_wrappers.sh' && bash /h/recipes/libc_syms.sh"

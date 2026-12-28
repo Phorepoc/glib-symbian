@@ -5,4 +5,6 @@ Libraries built here, each in its own replaceable DLL, downloaded and never copi
   - GLib, GObject, GModule, GThread, GIO: LGPL-2.1-or-later (LICENSES/glib-COPYING.txt)
   - libffi 3.4.6: MIT (LICENSES/libffi-LICENSE.txt)
 
+Start-up code compiled in from Phorepoc's core: xu_dll_own.cpp and xu_image.cpp, EPL-2.0 or GPL-2.0-or-later. No file under EPL-1.0 only is compiled in; inline functions of the system's headers are.
+
 The package installs LICENSE, NOTICE, SOURCE-OFFER.txt and LICENSES/* to \resource\glib-symbian\licences\.
